@@ -1,0 +1,238 @@
+:root {
+  --ventral: #2ea44f;
+  --sympa: #d97706;
+  --dorsal: #6b7280;
+  --bg: #0b0f14;
+  --fg: #e5e7eb;
+  --muted: #94a3b8;
+  --card: #111827;
+  --accent: #3b82f6;
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg)
+}
+
+header,
+footer {
+  padding: 16px 20px;
+  background: #0f172a;
+  border-bottom: 1px solid #1f2937
+}
+
+h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.6rem
+}
+
+main {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 16px
+}
+
+section, input {
+  background: var(--card);
+  border: 1px solid #273449;
+  border-radius: 12px;
+  padding: 16px
+}
+
+input {
+  color: white;
+  padding : 8px;
+}
+
+#selection .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center
+}
+
+select,
+button {
+  background: #0b1220;
+  color: var(--fg);
+  border: 1px solid #263142;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem
+}
+
+button {
+  cursor: pointer
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent)
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid #334155;
+  color: #cbd5e1
+}
+
+.grid {
+  display: grid;
+  gap: 12px
+}
+
+.grid.cols-2 {
+  grid-template-columns: 1fr 1fr
+}
+
+.card {
+  background: #0b1220;
+  border: 1px solid #223045;
+  border-radius: 12px;
+  padding: 12px
+}
+
+.muted {
+  color: var(--muted)
+}
+
+#gauge {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: block
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.9rem
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%
+}
+
+.dot.ventral {
+  background: var(--ventral)
+}
+
+.dot.sympa {
+  background: var(--sympa)
+}
+
+.dot.dorsal {
+  background: var(--dorsal)
+}
+
+.sugg-list {
+  display: grid;
+  gap: 8px
+}
+
+.sugg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start
+}
+
+.sugg .idx {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #0b0f14;
+  border: 1px solid #334155
+}
+
+.kpis {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+.kpis .badge {
+  background: #0b0f14
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #223045;
+  margin: 12px 0
+}
+
+
+/* === Gauge visuals (pur PHP, sans JS) === */
+.bar-ventral {
+  fill: var(--ventral);
+}
+
+.bar-sympathique {
+  fill: var(--sympa);
+}
+
+.bar-dorsal {
+  fill: var(--dorsal);
+}
+
+#gauge text {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#gauge .axis-label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#gauge .x-label {
+  fill: #e5e7eb;
+  font-size: 14px;
+}
+
+#gauge .baseline {
+  stroke: #cbd5e1;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+#gauge .midline {
+  stroke: #cbd5e1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  opacity: .6;
+}
+
+.bar {
+  opacity: .9;
+}
+
+.bar.is-active {
+  opacity: 1;
+  stroke: #ffffff;
+  stroke-width: 4;
+}
